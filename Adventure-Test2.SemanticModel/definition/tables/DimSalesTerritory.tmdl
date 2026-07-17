@@ -1,0 +1,63 @@
+table DimSalesTerritory
+	lineageTag: 8af009ba-976c-400c-af02-658e04c89d10
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e4cbc7b9-739c-47fc-b9ca-a0f39716338b
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryAlternateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cec84678-7351-467b-926b-09b85b073a83
+		summarizeBy: count
+		sourceColumn: SalesTerritoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryRegion
+		dataType: string
+		lineageTag: e912fa99-08c6-4698-9d68-8fd2e1eb39fb
+		summarizeBy: none
+		sourceColumn: SalesTerritoryRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryCountry
+		dataType: string
+		lineageTag: f15b08ed-5d55-4058-873d-c8ff6bd208b2
+		summarizeBy: none
+		sourceColumn: SalesTerritoryCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryGroup
+		dataType: string
+		lineageTag: fad29907-8a85-45f8-a4a2-492f77117357
+		summarizeBy: none
+		sourceColumn: SalesTerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSalesTerritory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("DTD220\SQLEXPRESS"),
+				    AdventureWorksDW2019 = Source{[Name="AdventureWorksDW2019"]}[Data],
+				    dbo_DimSalesTerritory = AdventureWorksDW2019{[Schema="dbo",Item="DimSalesTerritory"]}[Data],
+				    RemoveDuplicates = Table.Distinct(dbo_DimSalesTerritory, {"SalesTerritoryKey"}),
+				    TrimTexts = Table.TransformColumns(RemoveDuplicates, {
+				        {"SalesTerritoryRegion", Text.Trim, type text},
+				        {"SalesTerritoryCountry", Text.Trim, type text},
+				        {"SalesTerritoryGroup", Text.Trim, type text}
+				    })
+				in
+				    TrimTexts
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+table [_Measures]
+	lineageTag: 246e2025-6b5e-4a8c-88ac-5cd953db76e2
+
+	measure 'Total Sales' = SUM(FactInternetSales[SalesAmount])
+		formatString: $#,##0.00
+		displayFolder: Basic
+		lineageTag: 9bb147fe-6147-40a9-a453-1b6dec3eb2b1
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactInternetSales[SalesOrderNumber])
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 9362a0d8-d60e-45f1-9e72-da20a3862911
+
+	measure 'Total Quantity' = SUM(FactInternetSales[OrderQuantity])
+		formatString: #,##0
+		displayFolder: Basic
+		lineageTag: 159f31a9-e03b-49e5-813b-31afd8f3f21a
+
+	measure 'Average Order Value' = DIVIDE([Total Sales], [Total Orders])
+		formatString: $#,##0.00
+		displayFolder: Basic
+		lineageTag: cdb0534e-83fb-4c37-ad0d-b3f5db667ef1
+
+	measure 'Sales MTD' = TOTALMTD([Total Sales], DimDate[FullDateAlternateKey])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: aadc7588-8725-439c-90a5-0f610089dc20
+
+	measure 'Sales YTD' = TOTALYTD([Total Sales], DimDate[FullDateAlternateKey])
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 90c25f6e-5d08-4ef2-818d-b66d4f5e3cbf
+
+	measure 'Sales LY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DimDate[FullDateAlternateKey]))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 5ff90fcd-10bf-4bd7-9c48-825bc53f06ab
+
+	measure 'Sales vs LY' = [Total Sales] - [Sales LY]
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 93ec549b-5a21-4fdd-882e-704b9527ceaa
+
+	measure 'Sales vs LY %' = DIVIDE([Sales vs LY], [Sales LY])
+		formatString: 0.00%
+		displayFolder: Time Intelligence
+		lineageTag: 3ec1b981-46cc-494a-9f00-9bbea50dff0a
+
+	measure 'Total Cost' = SUM(FactInternetSales[TotalProductCost])
+		formatString: $#,##0.00
+		displayFolder: Profitability
+		lineageTag: ddc0534e-83fb-4c37-ad0d-b3f5db667ef2
+
+	measure 'Gross Profit' = [Total Sales] - [Total Cost]
+		formatString: $#,##0.00
+		displayFolder: Profitability
+		lineageTag: edc0534e-83fb-4c37-ad0d-b3f5db667ef3
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Total Sales])
+		formatString: 0.00%
+		displayFolder: Profitability
+		lineageTag: fdc0534e-83fb-4c37-ad0d-b3f5db667ef4
+
+	column Dummy
+		isHidden
+		lineageTag: a4bf6fb6-3738-4bd1-8907-01f53417fcb0
+		isNameInferred
+		sourceColumn: [Dummy]
+
+	partition [_Measures] = calculated
+		mode: import
+		source = ROW("Dummy", BLANK())
+
