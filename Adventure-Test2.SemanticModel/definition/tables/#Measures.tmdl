@@ -1,4 +1,4 @@
-table [_Measures]
+table #Measures
 	lineageTag: 246e2025-6b5e-4a8c-88ac-5cd953db76e2
 
 	measure 'Total Sales' = SUM(FactInternetSales[SalesAmount])
@@ -67,7 +67,7 @@ table [_Measures]
 		isNameInferred
 		sourceColumn: [Dummy]
 
-	partition [_Measures] = calculated
+	partition #Measures = calculated
 		mode: import
 		source = ROW("Dummy", BLANK())
 

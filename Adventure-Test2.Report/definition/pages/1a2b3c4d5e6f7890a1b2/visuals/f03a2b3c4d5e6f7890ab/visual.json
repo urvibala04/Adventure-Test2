@@ -20,7 +20,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "[_Measures]"
+                      "Entity": "#Measures"
                     }
                   },
                   "Property": "Average Order Value"

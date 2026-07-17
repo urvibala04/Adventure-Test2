@@ -12,7 +12,7 @@ annotation PBI_ProTooling = ["DevMode"]
 
 annotation PBI_QueryOrder = ["FactInternetSales","DimCustomer","DimProduct","DimDate","DimSalesTerritory"]
 
-ref table [_Measures]
+ref table #Measures
 ref table FactInternetSales
 ref table DimCustomer
 ref table DimProduct

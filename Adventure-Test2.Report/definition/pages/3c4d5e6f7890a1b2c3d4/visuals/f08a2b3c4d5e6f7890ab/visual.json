@@ -39,7 +39,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "[_Measures]"
+                      "Entity": "#Measures"
                     }
                   },
                   "Property": "Total Sales"
@@ -53,7 +53,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "[_Measures]"
+                      "Entity": "#Measures"
                     }
                   },
                   "Property": "Sales LY"
